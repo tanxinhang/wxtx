@@ -205,7 +205,9 @@ class ChannelPCA:
         print(f"[PCA] Fitting IncrementalPCA: {P} samples, {D} real features → K={self.K}")
         print(f"[PCA] Mean normalized power (log): {self.mean_power:.4f}")
 
-        self.ipca = IncrementalPCA(n_components=self.K, batch_size=batch_size)
+        # batch_size must be >= n_components for first partial_fit
+        effective_batch = max(batch_size, self.K)
+        self.ipca = IncrementalPCA(n_components=self.K, batch_size=effective_batch)
 
         # partial_fit in batches for memory efficiency
         n_batches = int(np.ceil(P / batch_size))
