@@ -1,3 +1,10 @@
+# Project data (large files — do not track)
+Round1_Map/
+Round1_Map.zip
+checkpoints/
+outputs/
+logs/
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
