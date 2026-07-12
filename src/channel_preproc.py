@@ -184,7 +184,7 @@ class ChannelPCA:
         # Separate power: G_unit = G * exp(-log_power/2)
         # For PCA, we work with the unit-power shape
         scale = torch.exp(-0.5 * torch.tensor(log_power, dtype=torch.float32))
-        G_unit = G.cpu().numpy() * scale.reshape(-1, *([1] * (G.ndim - 1)))
+        G_unit = (G * scale.reshape(-1, *([1] * (G.ndim - 1)))).cpu().numpy()
 
         # Convert to real
         H_real = complex_to_real_matrix(G_unit)  # (P, 2*D)
