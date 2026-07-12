@@ -206,14 +206,14 @@ class ChannelPCA:
         print(f"[PCA] Mean normalized power (log): {self.mean_power:.4f}")
 
         # batch_size must be >= n_components for first partial_fit
-        effective_batch = max(batch_size, self.K)
-        self.ipca = IncrementalPCA(n_components=self.K, batch_size=effective_batch)
+        bs = max(batch_size, self.K)
+        self.ipca = IncrementalPCA(n_components=self.K, batch_size=bs)
 
         # partial_fit in batches for memory efficiency
-        n_batches = int(np.ceil(P / batch_size))
+        n_batches = int(np.ceil(P / bs))
         for i in range(n_batches):
-            start = i * batch_size
-            end = min((i + 1) * batch_size, P)
+            start = i * bs
+            end = min((i + 1) * bs, P)
             self.ipca.partial_fit(H_real[start:end])
             if (i + 1) % 10 == 0 or i == 0:
                 print(f"  PCA batch {i+1}/{n_batches}, "
